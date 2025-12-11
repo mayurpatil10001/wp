@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Bulk Marketing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <!-- Line Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+
+    <style>
+        /* ===== Red Glassmorphic CSS — replace your current <style> block with this ===== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Page layout */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #100606; /* fallback */
+}
+
+/* Background video full-bleed */
+#bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: saturate(120%) contrast(1.05);
+}
+
+/* subtle dark/red overlay to increase contrast for text */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0); /* fully transparent overlay */
+    z-index: -1;
+}
+
+
+/* Glass card */
+.login-container {
+    background: rgba(255, 255, 255, 0.15); /* pure white glass */
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+    border: 1.5px solid rgba(255, 255, 255, 0.35); /* light frosted border */
+    padding: 50px 40px;
+    border-radius: 35px;
+
+    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.45); /* soft depth */
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+
+/* entrance */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(-12px) scale(.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Logo */
+.logo img {
+  width: 66%;
+  display: block;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 10px 30px rgba(180, 30, 30, 0.08));
+}
+
+/* Headings */
+.login-container h2 {
+  color: #fff5f5;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 8px rgba(150, 10, 10, 0.12);
+}
+.tagline {
+  color: #ffdede;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* Error message */
+.error {
+  color: #ffdede;
+  background: rgba(255, 50, 50, 0.04);
+  border: 1px solid rgba(255, 50, 50, 0.08);
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+/* Form row */
+.form-row {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+/* Inputs */
+.form-row input {
+  width: 100%;
+  padding: 14px 50px 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  color: #fff6f6;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow .22s ease, border-color .22s ease, transform .12s ease;
+}
+
+/* placeholder */
+.form-row input::placeholder {
+  color: #ffdadb;
+  opacity: .9;
+}
+
+/* focus state — soft red glow */
+.form-row input:focus {
+  border-color: rgba(255, 100, 100, 0.95);
+  box-shadow: 0 8px 30px rgba(255, 60, 60, 0.08), 0 0 8px rgba(255, 90, 90, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Right-side icons */
+.form-row i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: rgba(255,240,240,0.92);
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.form-row i:hover { transform: translateY(-50%) scale(1.06); }
+/* move eye icon a bit left so it doesn't overlap other icons */
+.form-row .la-eye { right: 46px; }
+
+/* Checkbox row */
+.form-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffdede;
+  margin: 8px 0 16px;
+  font-size: 14px;
+}
+.form-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ff6b6b;
+  cursor: pointer;
+}
+
+/* CAPTCHA image styling */
+.form-row img {
+  margin-top: 10px;
+  width: 138px;
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 10px 30px rgba(180, 30, 30, 0.06);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Login button — white with subtle red tint */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  border-radius: 28px;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #3a0000;
+  background: linear-gradient(90deg, #fff7f7 0%, #ffecec 100%);
+  box-shadow: 0 10px 30px rgba(255, 80, 80, 0.08), 0 2px 6px rgba(3,10,12,0.35);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.btn-login:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 18px 44px rgba(255, 70, 70, 0.12);
+}
+
+/* Footer */
+.footer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #ffdede;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 26px 18px;
+    border-radius: 20px;
+    width: calc(100% - 28px);
+  }
+  .logo img { width: 72%; margin-bottom: 12px; }
+  .login-container h2 { font-size: 20px; }
+  .form-row input { padding: 12px 44px 12px 12px; font-size: 15px; }
+  .form-row img { width: 120px; }
+}
+
+/* accessibility */
+input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="bg-video">
+        <source src="red_video.mp4" type="video/mp4">
+    </video>
+
+    <!-- Login Box -->
+    <div class="login-container">
+
+        <div class="logo">
+            <img src="bulkwhatsapp.png" alt="Logo">
+        </div>
+
+        <h2>Welcome Back</h2>
+        <p class="tagline">Bulk Marketing – Grow Your Business Smarter 🚀</p>
+
+        <form action="admin_login.php" method="post" id="myform">
+
+            <div class="form-row">
+                <input type="text" name="username" id="username" placeholder="Username" required>
+                <i class="las la-user"></i>
+            </div>
+
+            <div class="form-row">
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <i class="las la-lock"></i>
+                <i class="las la-eye" id="togglePassword" style="right:45px;"></i>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-options">
+                <label><input type="checkbox"> Remember Me</label>
+            </div>
+
+            <!-- CAPTCHA -->
+            <div class="form-row">
+                <input type="text" name="captcha" id="captcha" placeholder="Enter CAPTCHA" required>
+                <i class="las la-shield-alt"></i>
+                <img src="captcha.php" alt="CAPTCHA" style="margin-top:10px; border-radius:8px;">
+            </div>
+
+            <button type="submit" name="logn" class="btn-login">Login</button>
+
+        </form>
+
+        <p class="footer">© 2025 Bulk Marketing. All Rights Reserved.</p>
+
+    </div>
+
+    <script>
+        // Password show/hide toggle
+        const togglePassword = document.getElementById("togglePassword");
+        const password = document.getElementById("password");
+
+        togglePassword.addEventListener("click", () => {
+            const type = password.getAttribute("type") === "password" ? "text" : "password";
+            password.setAttribute("type", type);
+            togglePassword.classList.toggle("la-eye-slash");
+        });
+    </script>
+
+</body>
+</html>

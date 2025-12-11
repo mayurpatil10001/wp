@@ -1,0 +1,172 @@
+/* =========================
+   FORCE-OVERRIDE style.css
+   ========================= */
+
+:root{
+  --maroon-1: #2f0404;
+  --maroon-2: #3a0505;
+  --maroon-3: #0a0000;
+
+  --beige-base: #f3e5d8;
+  --beige-text: #3e2f25;
+  --beige-border: #e2d3c2;
+}
+
+
+/* reset */
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; padding:0; font-family:"Segoe UI", Tahoma, sans-serif;}
+
+/* PAGE BACKGROUND - maroon gradient (force) */
+body {
+  background: linear-gradient(
+      135deg,
+      #2f0404 0%,
+      #3a0505 40%,
+      #0a0000 100%
+  ) !important;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =========================
+   SIDEBAR - FORCE gradient
+   ========================= */
+.sidebar {
+  width: 260px !important;
+  min-height: 100vh !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  padding-top: 20px !important;
+  overflow-y: auto !important;
+  
+  /* ✨ NEW Premium Gradient */
+  background: linear-gradient(
+      180deg,
+      #2f0404 0%,     /* very dark maroon top */
+      #5a0b0b 28%,    /* lighter warm maroon near the logo */
+      #3a0505 60%,    /* deep maroon */
+      #0a0000 100%    /* almost black bottom */
+  ) !important;
+
+  border-top-right-radius: 25px !important;
+  border-bottom-right-radius: 25px !important;
+  box-shadow: 3px 0 22px rgba(0,0,0,0.5) !important;
+  color: #fff !important;
+  z-index: 9999 !important;
+}
+
+
+
+/* Ensure links & active states are visible */
+.sidebar ul{ list-style:none; padding:0; margin:0 12px; }
+.sidebar ul li{ margin:8px 0; }
+.sidebar ul li a{
+  color: #fff !important;
+  display:block !important;
+  padding:12px 16px !important;
+  text-decoration:none !important;
+  border-radius:10px !important;
+  transition: all .18s ease !important;
+  font-weight:600 !important;
+  background: transparent !important;
+  border: none !important;
+}
+.sidebar ul li a:hover{ background: rgba(255,255,255,0.04) !important; transform: translateX(6px) !important; }
+
+/* logo circle */
+.logo-circle{ width:140px !important; height:140px !important; background:#fff !important; border-radius:50% !important; margin:0 auto 18px !important; display:flex !important; align-items:center !important; justify-content:center !important; overflow:hidden !important; box-shadow:0 6px 18px rgba(0,0,0,0.35) !important; }
+.logo-circle {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45) !important;
+}
+
+/* =========================
+   TICKER - FORCE maroon variant
+   ========================= */
+.ticker {
+  position: fixed !important;
+  top: 0 !important;
+  left: 260px !important;
+  width: calc(100% - 260px) !important;
+  height: 60px !important;
+  line-height: 60px !important;
+
+  background: linear-gradient(
+      90deg,
+      #0a0000 0%,
+      #3a0505 50%,
+      #2f0404 100%
+  ) !important;
+
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  padding: 0 20px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  z-index: 9000 !important;
+}
+
+.ticker span{ display:inline-block !important; padding-left:100% !important; animation: ticker 16s linear infinite !important; }
+@keyframes ticker { 0%{ transform: translateX(0%);} 100%{ transform: translateX(-100%);} }
+
+/* =========================
+   CONTENT area adjustments
+   ========================= */
+.content {
+  margin-left: 260px !important;
+  padding: 90px 28px 36px !important;
+  width: calc(100% - 260px) !important;
+  min-height: 100vh !important;
+  color: #fff !important;
+}
+
+/* =========================
+   CARDS - beige (keep) - high specificity
+   ========================= */
+.content .card-box,
+.container-fluid .card-box,
+.row .card-box,
+.col-md-3 .card-box {
+  background: var(--beige-base) !important;
+  color: var(--beige-text) !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  min-height: 140px !important;
+  text-align: center !important;
+  margin-bottom: 24px !important;
+  box-shadow: 0 10px 28px rgba(80,50,30,0.22) !important;
+  border: 1px solid var(--beige-border) !important;
+  transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s !important;
+  z-index: 1 !important;
+}
+.content .card-box i { font-size:34px !important; color: var(--beige-text) !important; display:block !important; margin-bottom:12px !important; }
+.content .card-box h6 { margin:0 !important; font-size:14px !important; font-weight:700 !important; color:#5b473a !important; }
+.content .card-box h2 { margin:8px 0 0 !important; font-size:28px !important; font-weight:800 !important; color:#2e221b !important; }
+.content .card-box:hover { transform: translateY(-8px) scale(1.02) !important; box-shadow: 0 20px 48px rgba(0,0,0,0.32) !important; z-index:50 !important; }
+
+/* map legacy bg-grad-* classes to beige as fallback */
+.bg-grad-blue, .bg-grad-green, .bg-grad-orange, .bg-grad-red,
+.bg-grad-purple, .bg-grad-teal, .bg-grad-darkgreen, .bg-grad-yellow {
+  background: var(--beige-base) !important;
+  color: var(--beige-text) !important;
+  border: 1px solid var(--beige-border) !important;
+}
+
+/* =========================
+   Floating logout & modal
+   ========================= */
+.logout-float{ position: fixed !important; bottom: 18px !important; right: 18px !important; z-index: 10000 !important; background: rgba(0,0,0,0.34) !important; color:#fff !important; padding:12px 14px !important; border-radius:50% !important; box-shadow:0 8px 22px rgba(0,0,0,0.45) !important; }
+.logout-float:hover{ transform: translateY(-3px) !important; }
+
+/* Modal overrides */
+.modal-content.flashy { background:#fff !important; border-radius:14px !important; border:3px solid rgba(255,255,255,0.9) !important; box-shadow:0 18px 40px rgba(0,0,0,0.45) !important; }
+.modal-header { background:#fff !important; border-bottom:2px solid var(--maroon-1) !important; }
+.modal-title { color: var(--maroon-1) !important; font-weight:800 !important; }
+.modal-body { color:#2c3e50 !important; font-size:18px !important; font-weight:600 !important; text-align:center !important; }
+
+/* small responsive tweaks */
+@media (max-width: 900px){ .sidebar{ width:220px !important; } .ticker{ left:220px !important; width:calc(100% - 220px) !important; } .content{ margin-left:220px !important; width:calc(100% - 220px) !important; } }
+@media (max-width: 600px){ .sidebar{ position:relative !important; width:100% !important; border-radius:0 !important; } .ticker{ left:0 !important; width:100% !important; top:60px !important; } .content{ margin-left:0 !important; padding:150px 12px 20px !important; } }

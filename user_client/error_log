@@ -1,0 +1,21 @@
+[05-Dec-2025 21:47:48 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'wapro.user_credit_history' doesn't exist in /home/wapanelpro/public_html/user_client/user_insert_campaign.php:95
+Stack trace:
+#0 /home/wapanelpro/public_html/user_client/user_insert_campaign.php(95): mysqli->query('SELECT SUM(cred...')
+#1 {main}
+  thrown in /home/wapanelpro/public_html/user_client/user_insert_campaign.php on line 95
+[06-Dec-2025 15:45:44 UTC] PHP Warning:  require_once(../db_connection.php): Failed to open stream: No such file or directory in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
+[06-Dec-2025 15:45:44 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../db_connection.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/wapanelpro/public_html/user_client/user_credits.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
+[06-Dec-2025 15:50:18 UTC] PHP Parse error:  syntax error, unexpected end of file, expecting "elseif" or "else" or "endif" in /home/wapanelpro/public_html/user_client/campaign_report.php on line 720
+[06-Dec-2025 16:00:05 UTC] PHP Warning:  require_once(../db_connection.php): Failed to open stream: No such file or directory in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
+[06-Dec-2025 16:00:05 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../db_connection.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/wapanelpro/public_html/user_client/user_credits.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
+[06-Dec-2025 16:00:16 UTC] PHP Warning:  require_once(../db_connection.php): Failed to open stream: No such file or directory in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
+[06-Dec-2025 16:00:16 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '../db_connection.php' (include_path='.:/opt/cpanel/ea-php82/root/usr/share/pear') in /home/wapanelpro/public_html/user_client/user_credits.php:3
+Stack trace:
+#0 {main}
+  thrown in /home/wapanelpro/public_html/user_client/user_credits.php on line 3
