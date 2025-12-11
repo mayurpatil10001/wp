@@ -12,7 +12,7 @@ if (isset($_COOKIE[session_name()])) {
 // Session destroy
 session_destroy();
 
-// ✅ ADMIN LOGIN PAGE pe redirect
-header("Location: /admin_login.php");
+// ✅ Always send back to admin login (relative to current folder)
+header("Location: admin_login.php");
 exit();
 ?>

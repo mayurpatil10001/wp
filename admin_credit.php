@@ -2,17 +2,8 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
-session_start();
+require_once __DIR__ . '/auth_check.php';
 include(__DIR__ . "/connection/connection.php");
-
-if(!isset($_SESSION['admin_logged_in'])) {
-    if(isset($_POST['update_api']) || isset($_POST['ajax'])){
-        header('Content-Type: application/json');
-        echo json_encode(['error'=>'Not logged in']);
-        exit;
-    }
-    exit;
-}
 
 // AJAX for adding credit
 if(isset($_POST['update_api'])){

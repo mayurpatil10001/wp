@@ -1,9 +1,5 @@
 <?php
-session_start();
-if (!isset($_SESSION['admin_logged_in'])) {
-    header("Location: /dashboard.php");
-    exit;
-}
+require_once __DIR__ . '/auth_check.php';
 
 include(__DIR__ . "/connection/connection.php");
 
