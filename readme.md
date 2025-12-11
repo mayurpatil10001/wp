@@ -71,6 +71,22 @@
    - The old redirect to `admin_login.html` (which does not exist) was removed.  
    - `dashboard.php` now relies entirely on `auth_check.php` for access control and never tries to send users to a non‑existent login page.
 
+6. **Tightened session flags in `admin_login.php`**
+
+   - `admin_login.php` still sets common session keys for all roles: `user_logged_in`, `user_id`, `user_parent_id`, and `user_role`.
+   - The legacy flags `admin_logged_in` and `admin_username` are now set **only** when `user_role === 4` (real admin).
+   - This prevents non‑admin users from ever getting an `admin_logged_in` flag in their session, which could be misused by older code paths.
+
+7. **Role‑based routing at the root `index.php`**
+
+   - `index.php` is now a generic router that sends any already logged‑in user to the correct dashboard based on `user_role`:
+     - `4` → `dashboard.php` (Admin panel)
+     - `1` → `reseller_panel/reseller_dashboard.php` (Reseller)
+     - `2` or `3` → `miniadmin_panel/miniadmin_run_campaign.php` (Miniadmin)
+     - anything else (typically `0`) → `user_client/Dashboard.php` (End user)
+   - If no one is logged in, it still sends visitors to `admin_login.php`.
+   - This fixes the issue where a normal user visiting the homepage could be incorrectly routed toward the admin area; now everyone goes to **their own** dashboard.
+
 ## Result
 
 - All admin URLs under this panel (dashboard, campaign, report, credit pages, etc.) are now protected by a **single, consistent** authentication and role check.

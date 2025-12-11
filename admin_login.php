@@ -29,18 +29,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } elseif (!password_verify($password, $hashedPassword)) {
                 $login_error = "❌ Invalid password!";
             } else {
-                // Successful login - SET SESSION FOR ALL USER TYPES
-                $_SESSION['user_logged_in'] = $username;
-                $_SESSION['user_id'] = (int)$user_id;
-                $_SESSION['user_parent_id'] = (int)$user_parent_id;
-                $_SESSION['user_role'] = (int)$user_role;
+                // Successful login - base session for ALL user types
+                $_SESSION['user_logged_in']  = $username;
+                $_SESSION['user_id']         = (int)$user_id;
+                $_SESSION['user_parent_id']  = (int)$user_parent_id;
+                $_SESSION['user_role']       = (int)$user_role;
                 
-                // Keep admin session for backward compatibility
-                $_SESSION['admin_logged_in'] = $user_id;
-                $_SESSION['admin_username'] = $username;
+                // Legacy admin flags ONLY for real admins (role 4)
+                $role = (int)$user_role;
+                if ($role === 4) {
+                    $_SESSION['admin_logged_in'] = $user_id;
+                    $_SESSION['admin_username']  = $username;
+                }
                 
                 // Redirect based on user_role
-                $role = (int)$user_role;
                 
                 // User (role 0)
                 if ($role === 0) {
